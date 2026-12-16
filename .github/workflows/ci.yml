@@ -78,7 +78,30 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo check -p ro_physics --lib --no-default-features --locked 2>&1 | tee compatibility-output.txt
+          msrv_dir="$(mktemp -d)"
+          cp -R crates/ro_physics/src "$msrv_dir/src"
+          cat > "$msrv_dir/Cargo.toml" <<'EOF'
+          [package]
+          name = "ro_physics"
+          version = "0.1.0"
+          edition = "2021"
+          rust-version = "1.70"
+
+          [lib]
+          path = "src/lib.rs"
+
+          [dependencies]
+          rand = "0.8"
+          serde = { version = "1.0", features = ["derive"], optional = true }
+          serde_json = { version = "1.0", optional = true }
+          ron = { version = "0.8", optional = true }
+          bincode = { version = "1.3", optional = true }
+
+          [features]
+          default = []
+          serialization = ["dep:serde", "dep:serde_json", "dep:ron", "dep:bincode"]
+          EOF
+          cargo check --manifest-path "$msrv_dir/Cargo.toml" --all-features 2>&1 | tee compatibility-output.txt
 
       - name: Test on beta
         if: matrix.toolchain == 'beta'
