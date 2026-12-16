@@ -1,0 +1,4 @@
+### rustfmt version
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+### cargo fmt --all -- --check
+### exit: 0
