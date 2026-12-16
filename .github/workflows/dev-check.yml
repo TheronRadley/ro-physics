@@ -29,6 +29,9 @@ jobs:
         with:
           components: clippy, rustfmt
 
+      - name: Install declared MSRV
+        run: rustup toolchain install 1.70.0 --profile minimal
+
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
         with:
@@ -55,6 +58,16 @@ jobs:
           else
             echo "formatting already clean"
           fi
+
+      - name: Check declared MSRV and capture diagnostics
+        run: |
+          {
+            echo "### rustc 1.70.0 --version"; rustc +1.70.0 --version
+            echo "### cargo +1.70.0 check -p ro_physics --lib --no-default-features --locked"
+            cargo +1.70.0 check -p ro_physics --lib --no-default-features --locked 2>&1
+            echo "### exit: $?"
+          } > /tmp/logs/msrv.txt 2>&1 || true
+          cat /tmp/logs/msrv.txt
 
       - name: Build library
         run: |
