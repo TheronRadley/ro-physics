@@ -78,14 +78,14 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo check -p ro_physics --lib --no-default-features 2>&1 | tee compatibility-output.txt
+          cargo check -p ro_physics --lib --no-default-features --locked 2>&1 | tee compatibility-output.txt
 
       - name: Test on beta
         if: matrix.toolchain == 'beta'
         shell: bash
         run: |
           set -o pipefail
-          cargo test --workspace --all-features --locked 2>&1 | tee compatibility-output.txt
+          cargo +beta test --workspace --all-features --locked 2>&1 | tee compatibility-output.txt
 
       - name: Upload compatibility log
         if: failure()

@@ -29,8 +29,10 @@ jobs:
         with:
           components: clippy, rustfmt
 
-      - name: Install declared MSRV
-        run: rustup toolchain install 1.70.0 --profile minimal
+      - name: Install compatibility toolchains
+        run: |
+          rustup toolchain install 1.70.0 --profile minimal
+          rustup toolchain install beta --profile minimal
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
@@ -68,6 +70,16 @@ jobs:
             echo "### exit: $?"
           } > /tmp/logs/msrv.txt 2>&1 || true
           cat /tmp/logs/msrv.txt
+
+      - name: Test on beta and capture diagnostics
+        run: |
+          {
+            echo "### rustc +beta --version"; rustc +beta --version
+            echo "### cargo +beta test --workspace --all-features --locked"
+            cargo +beta test --workspace --all-features --locked 2>&1
+            echo "### exit: $?"
+          } > /tmp/logs/beta.txt 2>&1 || true
+          tail -40 /tmp/logs/beta.txt
 
       - name: Build library
         run: |
