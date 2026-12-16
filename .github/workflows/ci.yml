@@ -75,11 +75,24 @@ jobs:
 
       - name: Check declared MSRV
         if: matrix.toolchain == '1.70.0'
-        run: cargo check -p ro_physics --lib --no-default-features
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo check -p ro_physics --lib --no-default-features --locked 2>&1 | tee compatibility-output.txt
 
       - name: Test on beta
         if: matrix.toolchain == 'beta'
-        run: cargo test --workspace --all-features
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --workspace --all-features --locked 2>&1 | tee compatibility-output.txt
+
+      - name: Upload compatibility log
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: compatibility-log-${{ matrix.toolchain }}
+          path: compatibility-output.txt
 
   cross-platform:
     name: Test on ${{ matrix.os }}
