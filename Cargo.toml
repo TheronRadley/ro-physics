@@ -24,8 +24,8 @@ rand = "0.8"
 # Benchmarking
 criterion = "0.5"
 
-# Property-based tests
-proptest = "1"
+# Pin property-test dependencies to keep test resolution reproducible
+proptest = "=1.4.0"
 
 # Serialization
 ron = "0.8"

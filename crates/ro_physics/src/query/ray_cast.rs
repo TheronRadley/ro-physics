@@ -26,10 +26,10 @@ impl RayCast {
     /// Create a new ray cast
     #[inline]
     #[must_use]
-    pub const fn new(ray: Ray, max_distance: f32) -> Self {
+    pub fn new(ray: Ray, max_distance: f32) -> Self {
         Self {
             ray,
-            // `f32::max` is not `const` stable on the MSRV, so clamp by hand.
+            // This conditional also sanitizes NaN to zero.
             max_distance: if max_distance > 0.0 {
                 max_distance
             } else {

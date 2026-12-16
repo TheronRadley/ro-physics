@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible defect in the engine, demo, or documentation.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing reports first. For security-sensitive issues, follow [SECURITY.md](https://github.com/TheronRadley/ro-physics/blob/main/SECURITY.md) instead of filing a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Crate version or Git commit where you observed this.
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS/version, architecture, Rust version, and whether this is the library or demo.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Include expected versus actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or minimal reproducer
+      description: Include scene setup, inputs, timestep, and commands needed to reproduce.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, backtrace, or screenshots
+      description: Paste relevant output. Remove private data and secrets.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for a duplicate.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

@@ -1,0 +1,29 @@
+# Rust build output
+/target/
+**/target/
+
+# Criterion output and local benchmark artifacts
+/criterion/
+*.profraw
+*.profdata
+
+# cargo-fuzz output (the fuzz crate is excluded from the workspace)
+/fuzz/target/
+/fuzz/artifacts/
+/fuzz/corpus/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local environment and diagnostic output
+.env
+.env.*
+*.log
+
+# Keep Cargo.lock tracked: this repository is a workspace that includes an executable demo;
+# the lockfile makes workspace and CI dependency resolution reproducible.
