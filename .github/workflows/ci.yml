@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        toolchain: ["1.70.0", beta]
+        toolchain: ["1.71.0", beta]
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -74,7 +74,7 @@ jobs:
             ${{ runner.os }}-cargo-${{ matrix.toolchain }}-
 
       - name: Check declared MSRV
-        if: matrix.toolchain == '1.70.0'
+        if: matrix.toolchain == '1.71.0'
         shell: bash
         run: |
           set -o pipefail
@@ -85,7 +85,7 @@ jobs:
           name = "ro_physics"
           version = "0.1.0"
           edition = "2021"
-          rust-version = "1.70"
+          rust-version = "1.71"
 
           [lib]
           path = "src/lib.rs"

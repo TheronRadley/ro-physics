@@ -31,7 +31,7 @@ jobs:
 
       - name: Install compatibility toolchains
         run: |
-          rustup toolchain install 1.70.0 --profile minimal
+          rustup toolchain install 1.71.0 --profile minimal
           rustup toolchain install beta --profile minimal
 
       - name: Cache dependencies
@@ -64,8 +64,8 @@ jobs:
       - name: Check declared MSRV and capture diagnostics
         run: |
           {
-            echo "### rustc 1.70.0 --version"; rustc +1.70.0 --version
-            echo "### cargo +1.70.0 isolated library check --all-features"
+            echo "### rustc 1.71.0 --version"; rustc +1.71.0 --version
+            echo "### cargo +1.71.0 isolated library check --all-features"
             msrv_dir="$(mktemp -d)"
             cp -R crates/ro_physics/src "$msrv_dir/src"
             cat > "$msrv_dir/Cargo.toml" <<'EOF'
@@ -73,7 +73,7 @@ jobs:
           name = "ro_physics"
           version = "0.1.0"
           edition = "2021"
-          rust-version = "1.70"
+          rust-version = "1.71"
 
           [lib]
           path = "src/lib.rs"
@@ -89,7 +89,7 @@ jobs:
           default = []
           serialization = ["dep:serde", "dep:serde_json", "dep:ron", "dep:bincode"]
           EOF
-            cargo +1.70.0 check --manifest-path "$msrv_dir/Cargo.toml" --all-features 2>&1
+            cargo +1.71.0 check --manifest-path "$msrv_dir/Cargo.toml" --all-features 2>&1
             echo "### exit: $?"
           } > /tmp/logs/msrv.txt 2>&1 || true
           cat /tmp/logs/msrv.txt

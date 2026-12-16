@@ -69,7 +69,7 @@ assert!(body.position().y < 5.0);
 
 ## Minimum supported Rust version
 
-1.70.
+1.71.
 
 ## License
 

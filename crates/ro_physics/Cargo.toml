@@ -2,7 +2,7 @@
 name = "ro_physics"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.70"
+rust-version = "1.71"
 authors = ["Ro-Physics Team"]
 description = "An inspectable 2D rigid-body physics engine written from scratch in Rust"
 license = "MIT OR Apache-2.0"
