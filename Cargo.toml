@@ -24,8 +24,8 @@ rand = "0.8"
 # Benchmarking
 criterion = "0.5"
 
-# Property-based tests
-proptest = "1"
+# Property-based tests (1.4 is compatible with the declared Rust 1.70 MSRV)
+proptest = "=1.4.0"
 
 # Serialization
 ron = "0.8"
