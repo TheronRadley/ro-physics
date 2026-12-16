@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Ro-Physics Stress Lab scene illustration</title>
+  <desc id="desc">An illustrative diagram of the demo's stress scene: a pyramid of boxes, bouncing circles, polygon bodies, a jointed ragdoll, and fast projectiles inside a walled test area.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#111b2d"/><stop offset="1" stop-color="#17263a"/></linearGradient>
+    <linearGradient id="box" x2="0" y2="1"><stop stop-color="#5de1c2"/><stop offset="1" stop-color="#238a91"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9bb4d0" stroke-opacity=".09" stroke-width="1"/></pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="640" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="638" rx="27" fill="url(#grid)" stroke="#36506c" stroke-width="2"/>
+  <text x="48" y="57" fill="#e7f2ff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="19" font-weight="700" letter-spacing="3">RO-PHYSICS  /  STRESS LAB</text>
+  <text x="1150" y="57" text-anchor="end" fill="#91a8c3" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">SCENE ILLUSTRATION</text>
+  <!-- enclosure and ground -->
+  <path d="M76 112V536H1124V112" fill="none" stroke="#607b99" stroke-width="5"/>
+  <rect x="76" y="536" width="1048" height="18" rx="6" fill="#607b99"/>
+  <path d="M86 536H1114" stroke="#9db6d0" stroke-width="2" opacity=".65"/>
+  <!-- pyramid, staggered rows -->
+  <g stroke="#b8fff0" stroke-opacity=".55" stroke-width="2">
+    <g fill="url(#box)">
+      <rect x="400" y="505" width="48" height="28" rx="4"/><rect x="451" y="505" width="48" height="28" rx="4"/><rect x="502" y="505" width="48" height="28" rx="4"/><rect x="553" y="505" width="48" height="28" rx="4"/><rect x="604" y="505" width="48" height="28" rx="4"/><rect x="655" y="505" width="48" height="28" rx="4"/><rect x="706" y="505" width="48" height="28" rx="4"/><rect x="757" y="505" width="48" height="28" rx="4"/>
+      <rect x="426" y="474" width="48" height="28" rx="4"/><rect x="477" y="474" width="48" height="28" rx="4"/><rect x="528" y="474" width="48" height="28" rx="4"/><rect x="579" y="474" width="48" height="28" rx="4"/><rect x="630" y="474" width="48" height="28" rx="4"/><rect x="681" y="474" width="48" height="28" rx="4"/><rect x="732" y="474" width="48" height="28" rx="4"/>
+      <rect x="452" y="443" width="48" height="28" rx="4"/><rect x="503" y="443" width="48" height="28" rx="4"/><rect x="554" y="443" width="48" height="28" rx="4"/><rect x="605" y="443" width="48" height="28" rx="4"/><rect x="656" y="443" width="48" height="28" rx="4"/><rect x="707" y="443" width="48" height="28" rx="4"/>
+      <rect x="478" y="412" width="48" height="28" rx="4"/><rect x="529" y="412" width="48" height="28" rx="4"/><rect x="580" y="412" width="48" height="28" rx="4"/><rect x="631" y="412" width="48" height="28" rx="4"/><rect x="682" y="412" width="48" height="28" rx="4"/>
+      <rect x="504" y="381" width="48" height="28" rx="4"/><rect x="555" y="381" width="48" height="28" rx="4"/><rect x="606" y="381" width="48" height="28" rx="4"/>
+      <rect x="530" y="350" width="48" height="28" rx="4"/><rect x="581" y="350" width="48" height="28" rx="4"/>
+      <rect x="556" y="319" width="48" height="28" rx="4"/>
+    </g>
+  </g>
+  <!-- assorted dynamic shapes -->
+  <g fill="#ffbd69" stroke="#fff0cf" stroke-width="2">
+    <circle cx="186" cy="473" r="22"/><circle cx="241" cy="430" r="16"/><circle cx="329" cy="482" r="27"/>
+    <circle cx="857" cy="476" r="19"/><circle cx="920" cy="441" r="25"/><circle cx="1021" cy="495" r="15"/>
+  </g>
+  <g fill="#a990ff" stroke="#ded5ff" stroke-width="2">
+    <path d="M171 390l25-20 31 12-4 34-32 10-25-13z"/><path d="M930 369l18-24 31 5 11 29-20 24-32-9z"/><path d="M1039 402l25-18 25 18-10 30-31 1z"/>
+  </g>
+  <!-- jointed ragdoll, clearly a schematic -->
+  <g fill="none" stroke="#ff758f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M287 251L280 300L267 345M280 300L312 340M280 300L246 322M246 322L222 348M312 340L337 365M267 345L248 390M267 345L291 391"/>
+  </g>
+  <circle cx="287" cy="224" r="22" fill="#ffc1cc" stroke="#fff0f2" stroke-width="3"/>
+  <g fill="#ffd8de"><circle cx="280" cy="300" r="7"/><circle cx="267" cy="345" r="7"/><circle cx="312" cy="340" r="7"/><circle cx="246" cy="322" r="7"/></g>
+  <!-- CCD projectile trails -->
+  <g filter="url(#glow)">
+    <path d="M826 171L947 215" stroke="#ff687d" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <circle cx="955" cy="218" r="10" fill="#ff687d"/>
+    <path d="M866 231L1022 283" stroke="#75caff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <circle cx="1030" cy="286" r="9" fill="#75caff"/>
+    <path d="M752 145L855 182" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <circle cx="863" cy="185" r="8" fill="#ffd166"/>
+  </g>
+  <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#91a8c3">
+    <text x="101" y="588">COLLISIONS</text><text x="267" y="588">CONSTRAINTS</text><text x="450" y="588">STACK STABILITY</text><text x="667" y="588">CCD PROJECTILES</text>
+  </g>
+  <g fill="#5de1c2"><circle cx="88" cy="583" r="4"/><circle cx="254" cy="583" r="4"/><circle cx="437" cy="583" r="4"/><circle cx="654" cy="583" r="4"/></g>
+</svg>
